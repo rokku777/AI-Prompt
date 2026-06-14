@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Knowledge Hub | Thư Viện Prompt Thực Tiễn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#0f172a',    // slate-900
+                        secondary: '#334155',  // slate-700
+                        accent: '#2563eb',     // blue-600
+                        accentHover: '#1d4ed8',// blue-700
+                        surface: '#ffffff',
+                        background: '#f8fafc', // slate-50
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        /* Utilities */
+        .glass-header { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; }
+        .prompt-card { transition: all 0.2s ease; border: 1px solid transparent; }
+        .prompt-card:hover { border-color: #bfdbfe; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); transform: translateY(-2px); }
+        .code-block { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        /* Hide scrollbar for category tabs on mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="glass-header sticky top-0 z-50">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-accent text-white p-2 rounded-lg"><i class="fa-solid fa-robot"></i></div>
+                <h1 class="font-bold text-xl tracking-tight text-primary">AI Work<span class="text-accent">Hub</span></h1>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-secondary">
+                <a href="#tong-quan" class="hover:text-accent transition">Tổng quan</a>
+                <a href="#cong-thuc" class="hover:text-accent transition">Công thức Prompt</a>
+                <a href="#thu-vien" class="hover:text-accent transition">Thư viện</a>
+                <a href="#prompt-builder" class="hover:text-accent transition flex items-center gap-1"><i class="fa-solid fa-wand-magic-sparkles text-xs text-accent"></i> Prompt Builder</a>
+                <a href="#loi-pho-bien" class="hover:text-accent transition">Khắc phục lỗi</a>
+                <a href="#checklist" class="hover:text-accent transition">Checklist</a>
+            </nav>
+            <a href="#thu-vien" class="bg-accent text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-accentHover transition shadow-sm">
+                Tra cứu Prompt
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-white border-b border-slate-200 pt-16 pb-20 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 relative z-10 text-center max-w-4xl">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-accent text-xs font-semibold uppercase tracking-wider mb-4 border border-blue-200">Phiên bản 1.0 | 2026</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-primary leading-tight mb-6">
+                Cẩm Nang Sử Dụng AI Hiệu Quả <br/> & Thư Viện Prompt Thực Tiễn
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-3xl mx-auto">
+                Tài liệu chuẩn hóa dành riêng cho Khối Văn phòng, Kinh doanh, Vận hành và Quản lý dự án. Biến AI từ một công cụ chat thành trợ lý đắc lực giải quyết công việc hàng ngày.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#cong-thuc" class="px-6 py-3 bg-white border-2 border-slate-200 text-slate-700 font-medium rounded-lg hover:border-slate-300 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-graduation-cap"></i> Học nguyên tắc viết
+                </a>
+                <a href="#thu-vien" class="px-6 py-3 bg-accent text-white font-medium rounded-lg hover:bg-accentHover transition shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> Vào Thư viện Prompt
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Thống kê -->
+    <section class="container mx-auto px-4 md:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="bg-white rounded-xl shadow-md border border-slate-200 p-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-primary">16+</div>
+                <div class="text-sm text-slate-500 mt-1">Mẫu Prompt Thực Tế</div>
+            </div>
+            <div class="text-center border-l border-slate-100">
+                <div class="text-3xl font-bold text-primary">5</div>
+                <div class="text-sm text-slate-500 mt-1">Bước Công Thức R-C-T-O-C</div>
+            </div>
+            <div class="text-center border-l-0 md:border-l border-slate-100">
+                <div class="text-3xl font-bold text-primary">5</div>
+                <div class="text-sm text-slate-500 mt-1">Quy Tắc Vàng Cốt Lõi</div>
+            </div>
+            <div class="text-center border-l border-slate-100">
+                <div class="text-3xl font-bold text-accent"><i class="fa-solid fa-check"></i></div>
+                <div class="text-sm text-slate-500 mt-1">Sẵn Sàng Sao Chép</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tổng quan về AI -->
+    <section id="tong-quan" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-4">Bức Tranh Tổng Quan Về AI</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">AI là công cụ hỗ trợ - xuất sắc khi bạn biết cách dùng, kém hiệu quả khi bạn hỏi sai cách. Dưới đây là những gì AI có thể và không thể làm.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- AI làm được gì -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+                    <h3 class="text-xl font-bold text-emerald-700 mb-6 flex items-center gap-3">
+                        <div class="bg-emerald-100 p-2 rounded-full"><i class="fa-solid fa-bolt text-emerald-600"></i></div>
+                        AI Có Thể Hỗ Trợ Tốt
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3"><i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i> <span class="text-slate-700">Soạn thảo & chỉnh sửa văn bản (email, báo cáo, đề xuất).</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i> <span class="text-slate-700">Tóm tắt tài liệu dài thành các điểm chính, quyết định.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i> <span class="text-slate-700">Lên ý tưởng (Brainstorm), lập cấu trúc kế hoạch.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i> <span class="text-slate-700">Phân tích nhận xét số liệu, đóng vai chuyên gia phản biện.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Giới hạn -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+                    <h3 class="text-xl font-bold text-rose-700 mb-6 flex items-center gap-3">
+                        <div class="bg-rose-100 p-2 rounded-full"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i></div>
+                        Giới Hạn Cần Lưu Ý
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark-circle text-rose-500 mt-1"></i> <span class="text-slate-700"><strong>Dữ liệu không theo thời gian thực:</strong> Thông tin có thể đã cũ.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark-circle text-rose-500 mt-1"></i> <span class="text-slate-700"><strong>Thiếu ngữ cảnh nội bộ:</strong> AI không biết quy trình công ty bạn nếu không được mô tả.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark-circle text-rose-500 mt-1"></i> <span class="text-slate-700"><strong>Bịa đặt thông tin:</strong> Có thể tạo ra số liệu giả. Luôn phải kiểm tra.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark-circle text-rose-500 mt-1"></i> <span class="text-slate-700"><strong>Không ra quyết định:</strong> Trách nhiệm cuối cùng thuộc về bạn.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Công thức Prompt -->
+    <section id="cong-thuc" class="py-16 bg-white border-y border-slate-200">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-accent font-semibold text-sm uppercase tracking-wider mb-2 block">Nền Tảng Cốt Lõi</span>
+                <h2 class="text-3xl font-bold text-primary mb-4">Công Thức Xây Dựng Prompt Hiệu Quả</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Tại sao cùng một câu hỏi nhưng kết quả khác nhau? Bí quyết nằm ở cách cấu trúc câu lệnh. Hãy áp dụng công thức 5 bước sau:</p>
+            </div>
+
+            <!-- Visual Flow -->
+            <div class="flex flex-col lg:flex-row items-stretch justify-between gap-4 max-w-6xl mx-auto">
+                <!-- Box 1 -->
+                <div class="flex-1 bg-slate-50 rounded-xl p-5 border border-slate-200 relative group hover:border-blue-400 hover:bg-blue-50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-blue-100 text-accent flex items-center justify-center font-bold mb-3"><i class="fa-solid fa-user-tie"></i></div>
+                    <h4 class="font-bold text-primary mb-2">1. ROLE <span class="text-xs font-normal text-slate-500 block">Vai trò</span></h4>
+                    <p class="text-sm text-slate-600">Chỉ định AI đóng vai gì (Chuyên gia, Nhân sự...). Giúp xác định góc nhìn và chuyên môn.</p>
+                    <div class="mt-3 text-xs bg-white p-2 rounded border border-slate-100 text-slate-500">VD: "Bạn là Giám đốc Marketing..."</div>
+                </div>
+                <!-- Arrow -->
+                <div class="hidden lg:flex items-center text-slate-300"><i class="fa-solid fa-chevron-right text-xl"></i></div>
+                
+                <!-- Box 2 -->
+                <div class="flex-1 bg-slate-50 rounded-xl p-5 border border-slate-200 relative group hover:border-blue-400 hover:bg-blue-50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold mb-3"><i class="fa-solid fa-building"></i></div>
+                    <h4 class="font-bold text-primary mb-2">2. CONTEXT <span class="text-xs font-normal text-slate-500 block">Bối cảnh</span></h4>
+                    <p class="text-sm text-slate-600">Tình huống hiện tại, quy mô, đối tượng khách hàng. Trả lời: Tôi là ai? Ở đâu?</p>
+                    <div class="mt-3 text-xs bg-white p-2 rounded border border-slate-100 text-slate-500">VD: "Công ty có 50 NV, mục tiêu..."</div>
+                </div>
+                <!-- Arrow -->
+                <div class="hidden lg:flex items-center text-slate-300"><i class="fa-solid fa-chevron-right text-xl"></i></div>
+
+                <!-- Box 3 -->
+                <div class="flex-1 bg-slate-50 rounded-xl p-5 border border-slate-200 relative group hover:border-blue-400 hover:bg-blue-50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold mb-3"><i class="fa-solid fa-list-check"></i></div>
+                    <h4 class="font-bold text-primary mb-2">3. TASK <span class="text-xs font-normal text-slate-500 block">Nhiệm vụ</span></h4>
+                    <p class="text-sm text-slate-600">Yêu cầu cụ thể bằng động từ hành động: Viết, Phân tích, Tóm tắt, Lên kế hoạch...</p>
+                    <div class="mt-3 text-xs bg-white p-2 rounded border border-slate-100 text-slate-500">VD: "Viết bản đề xuất 500 từ..."</div>
+                </div>
+                <!-- Arrow -->
+                <div class="hidden lg:flex items-center text-slate-300"><i class="fa-solid fa-chevron-right text-xl"></i></div>
+
+                <!-- Box 4 -->
+                <div class="flex-1 bg-slate-50 rounded-xl p-5 border border-slate-200 relative group hover:border-blue-400 hover:bg-blue-50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center font-bold mb-3"><i class="fa-solid fa-file-lines"></i></div>
+                    <h4 class="font-bold text-primary mb-2">4. OUTPUT <span class="text-xs font-normal text-slate-500 block">Đầu ra</span></h4>
+                    <p class="text-sm text-slate-600">Mô tả định dạng, độ dài, cấu trúc, giọng điệu. (Danh sách, bảng biểu, văn xuôi).</p>
+                    <div class="mt-3 text-xs bg-white p-2 rounded border border-slate-100 text-slate-500">VD: "Dạng bảng, có đánh số..."</div>
+                </div>
+                <!-- Arrow -->
+                <div class="hidden lg:flex items-center text-slate-300"><i class="fa-solid fa-chevron-right text-xl"></i></div>
+
+                <!-- Box 5 -->
+                <div class="flex-1 bg-slate-50 rounded-xl p-5 border border-slate-200 relative group hover:border-blue-400 hover:bg-blue-50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-bold mb-3"><i class="fa-solid fa-ban"></i></div>
+                    <h4 class="font-bold text-primary mb-2">5. CONSTRAINTS <span class="text-xs font-normal text-slate-500 block">Ràng buộc</span></h4>
+                    <p class="text-sm text-slate-600">Những điều KHÔNG được làm, giới hạn từ ngữ, tránh thuật ngữ phức tạp.</p>
+                    <div class="mt-3 text-xs bg-white p-2 rounded border border-slate-100 text-slate-500">VD: "Không dùng thuật ngữ kỹ thuật..."</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thư Viện Prompt (Interactive) -->
+    <section id="thu-vien" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-primary mb-2"><i class="fa-solid fa-book-open text-accent mr-2"></i> Thư Viện Prompt Thực Tiễn</h2>
+                    <p class="text-slate-600">Chọn nhóm công việc và sao chép mẫu Prompt phù hợp. Thay thế các thông tin trong ngoặc vuông <code>[...]</code> bằng dữ liệu thực của bạn.</p>
+                </div>
+                <!-- Search Box -->
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm prompt..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent">
+                    <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400"></i>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Categories -->
+                <div class="w-full lg:w-64 shrink-0">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-2 lg:sticky lg:top-24 flex overflow-x-auto lg:flex-col no-scrollbar" id="categoryTabs">
+                        <!-- JS Rendered Tabs -->
+                    </div>
+                </div>
+
+                <!-- Main Content (Grid) -->
+                <div class="flex-1">
+                    <div id="promptsContainer" class="grid md:grid-cols-2 gap-6">
+                        <!-- JS Rendered Prompt Cards -->
+                    </div>
+                    <div id="noResults" class="hidden text-center py-12 bg-white rounded-xl border border-slate-200">
+                        <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-4"></i>
+                        <h3 class="text-lg font-medium text-slate-700">Không tìm thấy mẫu phù hợp</h3>
+                        <p class="text-slate-500">Vui lòng thử từ khóa khác hoặc chọn nhóm khác.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROMPT BUILDER ==================== -->
+    <section id="prompt-builder" class="py-16 bg-white border-y border-slate-200">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <span class="text-accent font-semibold text-sm uppercase tracking-wider mb-2 block">Công Cụ</span>
+                <h2 class="text-3xl font-bold text-primary mb-4">
+                    <i class="fa-solid fa-wand-magic-sparkles text-accent mr-2"></i>Prompt Builder
+                </h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Mô tả nhu cầu bằng ngôn ngữ thông thường — công cụ tự tạo prompt theo cấu trúc <strong>Vai trò → Bối cảnh → Nhiệm vụ → Đầu ra → Ràng buộc</strong>, sẵn sàng dán vào ChatGPT, Gemini hoặc Claude.</p>
+            </div>
+
+            <!-- Main Layout -->
+            <div class="flex flex-col xl:flex-row gap-6 max-w-7xl mx-auto">
+
+                <!-- ── INPUT PANEL ── -->
+                <div class="xl:w-[42%] shrink-0">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden sticky top-24">
+
+                        <!-- Panel Header -->
+                        <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex items-center gap-2.5">
+                            <div class="w-6 h-6 rounded-full bg-accent text-white flex items-center justify-center text-xs font-bold shrink-0">1</div>
+                            <h3 class="text-sm font-semibold text-primary">Nhập thông tin yêu cầu</h3>
+                        </div>
+
+                        <div class="p-5">
+                            <!-- Main Need Textarea -->
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-slate-700 mb-1.5">
+                                    Bạn muốn AI làm gì? <span class="text-rose-500">*</span>
+                                    <span class="text-slate-400 font-normal text-xs ml-1">— Viết tự nhiên, không cần chuẩn</span>
+                                </label>
+                                <textarea id="pb-need" rows="4"
+                                    placeholder="VD: Tôi muốn viết email xin lỗi khách hàng vì giao hàng trễ, giọng lịch sự, ngắn gọn."
+                                    class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-sm text-slate-800 placeholder-slate-400 resize-none transition-all leading-relaxed"></textarea>
+                            </div>
+
+                            <!-- Missing-field suggestions -->
+                            <div id="pb-suggestions" class="hidden mb-4 bg-amber-50 border border-amber-200 rounded-lg p-3">
+                                <p class="text-xs font-semibold text-amber-800 mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                                    Bổ sung để tạo prompt chất lượng hơn:
+                                </p>
+                                <div id="pb-suggestions-list" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <!-- Toggle Advanced Fields -->
+                            <button id="pb-toggle-btn" onclick="pbToggleAdvanced()"
+                                class="flex items-center gap-2 text-sm text-accent font-medium hover:text-accentHover transition mb-4">
+                                <i class="fa-solid fa-sliders text-xs"></i>
+                                <span id="pb-toggle-label">Thêm thông tin chi tiết <span class="text-slate-400 font-normal">(Tùy chọn)</span></span>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="pb-chevron"></i>
+                            </button>
+
+                            <!-- Advanced Fields (hidden by default) -->
+                            <div id="pb-advanced-fields" class="hidden space-y-3.5 mb-5 pt-4 border-t border-slate-100">
+                                <!-- Goal -->
+                                <div>
+                                    <label class="flex items-center gap-1.5 text-sm font-medium text-slate-700 mb-1.5">
+                                        <i class="fa-solid fa-bullseye text-accent text-xs w-4"></i>
+                                        Mục tiêu cần đạt
+                                        <span class="text-slate-400 font-normal text-xs ml-0.5">• Kết quả mong muốn là gì?</span>
+                                    </label>
+                                    <input type="text" id="pb-goal"
+                                        placeholder="VD: Khách hàng cảm thấy được lắng nghe, chấp nhận lời xin lỗi"
+                                        class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-sm text-slate-800 placeholder-slate-400 transition-all">
+                                </div>
+                                <!-- Context -->
+                                <div>
+                                    <label class="flex items-center gap-1.5 text-sm font-medium text-slate-700 mb-1.5">
+                                        <i class="fa-solid fa-building text-indigo-500 text-xs w-4"></i>
+                                        Bối cảnh
+                                        <span class="text-slate-400 font-normal text-xs ml-0.5">• Ngành, công ty, tình huống</span>
+                                    </label>
+                                    <input type="text" id="pb-context"
+                                        placeholder="VD: Công ty thương mại điện tử SME, khách VIP, đơn trễ 3 ngày"
+                                        class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-sm text-slate-800 placeholder-slate-400 transition-all">
+                                </div>
+                                <!-- Audience -->
+                                <div>
+                                    <label class="flex items-center gap-1.5 text-sm font-medium text-slate-700 mb-1.5">
+                                        <i class="fa-solid fa-users text-emerald-600 text-xs w-4"></i>
+                                        Đối tượng nhận kết quả
+                                        <span class="text-slate-400 font-normal text-xs ml-0.5">• Ai sẽ đọc / dùng đầu ra?</span>
+                                    </label>
+                                    <input type="text" id="pb-audience"
+                                        placeholder="VD: Giám đốc mua hàng doanh nghiệp, thích ngắn gọn, thẳng thắn"
+                                        class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-sm text-slate-800 placeholder-slate-400 transition-all">
+                                </div>
+                                <!-- Output Format -->
+                                <div>
+                                    <label class="flex items-center gap-1.5 text-sm font-medium text-slate-700 mb-1.5">
+                                        <i class="fa-solid fa-file-lines text-amber-500 text-xs w-4"></i>
+                                        Định dạng đầu ra
+                                        <span class="text-slate-400 font-normal text-xs ml-0.5">• Email, bảng, danh sách, độ dài...</span>
+                                    </label>
+                                    <input type="text" id="pb-outputfmt"
+                                        placeholder="VD: Email 100–150 từ, giọng chuyên nghiệp nhưng ấm áp"
+                                        class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-sm text-slate-800 placeholder-slate-400 transition-all">
+                                </div>
+                                <!-- Constraints -->
+                                <div>
+                                    <label class="flex items-center gap-1.5 text-sm font-medium text-slate-700 mb-1.5">
+                                        <i class="fa-solid fa-ban text-rose-500 text-xs w-4"></i>
+                                        Ràng buộc / Không làm gì
+                                        <span class="text-slate-400 font-normal text-xs ml-0.5">• Điều kiện giới hạn</span>
+                                    </label>
+                                    <input type="text" id="pb-constraints"
+                                        placeholder="VD: Không đổ lỗi cho đối tác vận chuyển, không hứa bồi thường"
+                                        class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-sm text-slate-800 placeholder-slate-400 transition-all">
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-3">
+                                <button onclick="pbGenerate()"
+                                    class="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 bg-accent text-white font-semibold rounded-lg hover:bg-accentHover active:scale-[0.98] transition-all shadow-sm text-sm">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    Tạo Prompt
+                                </button>
+                                <button onclick="pbReset()"
+                                    class="px-4 py-2.5 bg-white border border-slate-200 text-slate-600 font-medium rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate-left text-xs"></i>
+                                    Làm mới
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── OUTPUT PANEL ── -->
+                <div class="xl:flex-1 flex flex-col gap-4">
+
+                    <!-- Empty State -->
+                    <div id="pb-empty-state"
+                        class="bg-slate-50 rounded-xl border border-dashed border-slate-300 p-12 flex flex-col items-center justify-center text-center flex-1 min-h-[340px]">
+                        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl text-blue-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-500 mb-2">Prompt sẽ hiện ở đây</h3>
+                        <p class="text-sm text-slate-400 max-w-xs leading-relaxed">Điền mô tả bên trái và nhấn <strong class="text-slate-500">Tạo Prompt</strong> để nhận ngay 3 phiên bản sẵn dùng.</p>
+                        <button onclick="pbLoadExample()"
+                            class="mt-6 flex items-center gap-2 text-xs text-accent hover:text-accentHover font-medium transition border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-full">
+                            <i class="fa-solid fa-play text-xs"></i>
+                            Thử với ví dụ mẫu
+                        </button>
+                    </div>
+
+                    <!-- Result State (hidden by default) -->
+                    <div id="pb-result-state" class="hidden flex flex-col gap-4">
+
+                        <!-- Result Card -->
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+
+                            <!-- Gradient Header -->
+                            <div class="bg-gradient-to-r from-accent to-indigo-600 px-5 py-3 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-white text-sm"></i>
+                                    <span class="text-white font-semibold text-sm">Prompt đã sẵn sàng!</span>
+                                </div>
+                                <span id="pb-char-count" class="bg-white/20 text-white text-xs px-2.5 py-0.5 rounded-full font-medium"></span>
+                            </div>
+
+                            <!-- Version Tabs -->
+                            <div class="border-b border-slate-200 bg-white px-2 flex gap-0.5 pt-1">
+                                <button onclick="pbSwitchTab('full')" id="pb-tab-full"
+                                    class="px-4 py-2.5 text-sm font-medium border-b-2 border-accent text-accent transition">
+                                    <i class="fa-solid fa-align-left text-xs mr-1.5"></i>Đầy đủ
+                                </button>
+                                <button onclick="pbSwitchTab('short')" id="pb-tab-short"
+                                    class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
+                                    <i class="fa-solid fa-compress text-xs mr-1.5"></i>Ngắn gọn
+                                </button>
+                                <button onclick="pbSwitchTab('detailed')" id="pb-tab-detailed"
+                                    class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
+                                    <i class="fa-solid fa-expand text-xs mr-1.5"></i>Chi tiết
+                                </button>
+                            </div>
+
+                            <!-- Output Textarea (editable) -->
+                            <div class="p-4">
+                                <textarea id="pb-output-text"
+                                    class="w-full bg-slate-50 rounded-lg border border-slate-200 p-4 text-sm text-slate-700 code-block leading-relaxed min-h-[220px] max-h-[380px] overflow-y-auto resize-none focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"></textarea>
+                                <p class="text-xs text-slate-400 mt-2 flex items-center gap-1">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                    Có thể chỉnh sửa trực tiếp trước khi sao chép.
+                                </p>
+                            </div>
+
+                            <!-- Footer Actions -->
+                            <div class="bg-slate-50 border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+                                <div class="flex gap-2">
+                                    <button onclick="pbCopy()" id="pb-copy-btn"
+                                        class="flex items-center gap-2 px-4 py-2 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accentHover transition shadow-sm">
+                                        <i class="fa-regular fa-copy"></i> Sao chép
+                                    </button>
+                                    <button onclick="pbGenerate()"
+                                        class="flex items-center gap-2 px-3 py-2 bg-white border border-slate-200 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-50 transition">
+                                        <i class="fa-solid fa-arrows-rotate text-xs"></i> Tạo lại
+                                    </button>
+                                </div>
+                                <span class="hidden sm:flex items-center gap-1.5 text-xs text-slate-400">
+                                    <i class="fa-solid fa-robot text-slate-300"></i>
+                                    Dán vào ChatGPT / Gemini / Claude
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- R-C-T-O-C Quality Indicators -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-4">
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                <i class="fa-solid fa-chart-simple text-slate-400"></i>
+                                Cấu trúc prompt (R-C-T-O-C)
+                            </p>
+                            <div id="pb-quality-grid" class="grid grid-cols-5 gap-2"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Prompt Nâng Cao -->
+    <section id="nang-cao" class="py-16 bg-white border-y border-slate-200">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-4">Prompt Mở Rộng</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Áp dụng cho các công việc đòi hỏi tư duy phân tích sâu, giải quyết vấn đề và chiến lược.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6" id="advancedPromptsContainer">
+                <!-- JS Rendered Advanced Cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Khắc phục lỗi -->
+    <section id="loi-pho-bien" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-4">3 Lỗi Sai Phổ Biến Khi Nhập Lệnh</h2>
+                <p class="text-slate-600">Tránh những sai lầm này để không nhận lại những câu trả lời vô nghĩa từ AI.</p>
+            </div>
+
+            <div class="space-y-6 max-w-5xl mx-auto">
+                <!-- Lỗi 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100 px-6 py-3 border-b border-slate-200 font-bold text-slate-700">Lỗi 1: Yêu cầu quá chung chung</div>
+                    <div class="flex flex-col sm:flex-row">
+                        <div class="flex-1 p-6 border-b sm:border-b-0 sm:border-r border-slate-200 bg-rose-50/30">
+                            <div class="text-rose-600 font-semibold text-sm mb-2"><i class="fa-solid fa-xmark mr-1"></i> Cách sai</div>
+                            <p class="text-slate-700 italic">"Viết cho tôi một email."</p>
+                        </div>
+                        <div class="flex-1 p-6 bg-emerald-50/30">
+                            <div class="text-emerald-600 font-semibold text-sm mb-2"><i class="fa-solid fa-check mr-1"></i> Cách đúng (Đã sửa)</div>
+                            <p class="text-slate-700 text-sm">"Bạn là NV Kinh doanh. Viết email giới thiệu phần mềm cho Giám đốc IT công ty 200 NV. Mục đích: mời demo online tuần tới. Nhấn mạnh: giảm 30% thời gian. Giọng văn: chuyên nghiệp, ~150 từ."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lỗi 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100 px-6 py-3 border-b border-slate-200 font-bold text-slate-700">Lỗi 2: Không cung cấp dữ liệu bối cảnh (Context)</div>
+                    <div class="flex flex-col sm:flex-row">
+                        <div class="flex-1 p-6 border-b sm:border-b-0 sm:border-r border-slate-200 bg-rose-50/30">
+                            <div class="text-rose-600 font-semibold text-sm mb-2"><i class="fa-solid fa-xmark mr-1"></i> Cách sai</div>
+                            <p class="text-slate-700 italic">"Phân tích dữ liệu doanh thu này cho tôi."</p>
+                        </div>
+                        <div class="flex-1 p-6 bg-emerald-50/30">
+                            <div class="text-emerald-600 font-semibold text-sm mb-2"><i class="fa-solid fa-check mr-1"></i> Cách đúng (Đã sửa)</div>
+                            <p class="text-slate-700 text-sm">"Dữ liệu doanh thu 6 tháng đầu 2026: T1:120tr | T2:95tr... Mục tiêu: 130tr/tháng. Hãy nhận xét xu hướng, chỉ ra tháng dưới mục tiêu và lý do, dự báo T7."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lỗi 3 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100 px-6 py-3 border-b border-slate-200 font-bold text-slate-700">Lỗi 3: Bỏ qua định dạng đầu ra</div>
+                    <div class="flex flex-col sm:flex-row">
+                        <div class="flex-1 p-6 border-b sm:border-b-0 sm:border-r border-slate-200 bg-rose-50/30">
+                            <div class="text-rose-600 font-semibold text-sm mb-2"><i class="fa-solid fa-xmark mr-1"></i> Cách sai</div>
+                            <p class="text-slate-700 italic">"Liệt kê ưu điểm làm việc từ xa."</p>
+                        </div>
+                        <div class="flex-1 p-6 bg-emerald-50/30">
+                            <div class="text-emerald-600 font-semibold text-sm mb-2"><i class="fa-solid fa-check mr-1"></i> Cách đúng (Đã sửa)</div>
+                            <p class="text-slate-700 text-sm">"Liệt kê 7 ưu điểm làm việc từ xa dưới dạng: Danh sách đánh số. Mỗi mục in đậm tên ưu điểm kèm 1 câu giải thích. Dễ hiểu cho NV văn phòng."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist & Quy tắc -->
+    <section id="checklist" class="py-16 bg-primary text-white border-y border-slate-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-400 via-transparent to-transparent"></div>
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Checklist -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 flex items-center gap-3"><i class="fa-solid fa-list-check text-accent"></i> Checklist Trước Khi Gửi</h2>
+                    <div class="space-y-4">
+                        <label class="flex items-start gap-3 p-3 rounded bg-secondary/50 border border-slate-700 cursor-pointer hover:bg-secondary/80 transition">
+                            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-accent bg-slate-800 border-slate-600 focus:ring-accent focus:ring-offset-primary">
+                            <span><strong class="text-blue-300">Mục tiêu rõ ràng:</strong> Đã xác định rõ muốn AI làm gì cụ thể chưa?</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded bg-secondary/50 border border-slate-700 cursor-pointer hover:bg-secondary/80 transition">
+                            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-accent bg-slate-800 border-slate-600 focus:ring-accent focus:ring-offset-primary">
+                            <span><strong class="text-blue-300">Vai trò (Role):</strong> Đã chỉ định AI đóng vai gì chưa (Chuyên gia/NV)?</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded bg-secondary/50 border border-slate-700 cursor-pointer hover:bg-secondary/80 transition">
+                            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-accent bg-slate-800 border-slate-600 focus:ring-accent focus:ring-offset-primary">
+                            <span><strong class="text-blue-300">Bối cảnh (Context):</strong> Đã mô tả tổ chức, ngành nghề, đối tượng chưa?</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded bg-secondary/50 border border-slate-700 cursor-pointer hover:bg-secondary/80 transition">
+                            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-accent bg-slate-800 border-slate-600 focus:ring-accent focus:ring-offset-primary">
+                            <span><strong class="text-blue-300">Đầu ra (Output):</strong> Đã mô tả định dạng (bảng, danh sách) và độ dài chưa?</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded bg-secondary/50 border border-slate-700 cursor-pointer hover:bg-secondary/80 transition">
+                            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-accent bg-slate-800 border-slate-600 focus:ring-accent focus:ring-offset-primary">
+                            <span><strong class="text-blue-300">Dữ liệu thực:</strong> Đã dán dữ liệu vào prompt chưa (nếu yêu cầu phân tích)?</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 5 Rules -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-amber-400 flex items-center gap-3"><i class="fa-solid fa-crown"></i> 5 Quy Tắc Vàng</h2>
+                    <ul class="space-y-5">
+                        <li class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white">Cụ thể hơn, tốt hơn</h4>
+                                <p class="text-slate-400 text-sm mt-1">Càng chi tiết càng tốt. AI không đọc được suy nghĩ của bạn.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white">Bối cảnh rất quan trọng</h4>
+                                <p class="text-slate-400 text-sm mt-1">Không có bối cảnh, câu trả lời sẽ sáo rỗng. Cung cấp bối cảnh = kết quả phù hợp.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">3</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white">Không tin tuyệt đối</h4>
+                                <p class="text-slate-400 text-sm mt-1">Luôn kiểm tra lại thông tin quan trọng. Trách nhiệm cuối cùng là của bạn.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">4</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white">Cải thiện dần dần</h4>
+                                <p class="text-slate-400 text-sm mt-1">Nếu kết quả sai, hãy chat tiếp để yêu cầu sửa. Đừng mở chat mới liên tục.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">5</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white">AI là công cụ</h4>
+                                <p class="text-slate-400 text-sm mt-1">Nó hỗ trợ bạn ra quyết định, không ra quyết định thay bạn.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary pt-8 pb-6 border-t border-slate-800">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-400 text-sm">Tài liệu nội bộ: Hướng Dẫn Sử Dụng AI & Thư Viện Prompt. Phiên bản 1.0 (2026).</p>
+            <p class="text-slate-500 text-xs mt-2">Được thiết kế để hỗ trợ nâng cao hiệu suất làm việc.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // --- DATA ---
+        const categories = [
+            { id: 'all', name: 'Tất cả', icon: 'fa-layer-group' },
+            { id: 'prompting', name: 'Kỹ năng Prompt', icon: 'fa-terminal' },
+            { id: 'email', name: 'Giao tiếp Email', icon: 'fa-envelope' },
+            { id: 'report', name: 'Báo cáo & Họp', icon: 'fa-chart-pie' },
+            { id: 'plan', name: 'QLDA & Kế hoạch', icon: 'fa-calendar-check' },
+            { id: 'data', name: 'Dữ liệu & Sáng tạo', icon: 'fa-chart-line' },
+            { id: 'business', name: 'Kinh doanh & CSKH', icon: 'fa-handshake' },
+            { id: 'office', name: 'Văn phòng & HR', icon: 'fa-briefcase' }
+        ];
+
+        const promptsData = [
+            {
+                id: 'p16', cat: 'prompting', title: 'AI Tự Viết Prompt (Meta-Prompt)',
+                purpose: 'Biến mô tả ngắn gọn của bạn thành một câu lệnh chuẩn xác, tối ưu hóa cho AI.',
+                short: "Bạn là chuyên gia Prompt Engineering. Tôi cần bạn tạo một prompt thật tốt để giải quyết yêu cầu sau: [Mô tả ngắn gọn yêu cầu của bạn].\nHãy đặt thêm tối đa 3 câu hỏi cho tôi để làm rõ bối cảnh trước khi bạn viết ra prompt hoàn chỉnh.",
+                full: "Bạn là một chuyên gia Prompt Engineering xuất sắc. Nhiệm vụ của bạn là giúp tôi tạo ra một câu lệnh (prompt) hoàn chỉnh và tối ưu nhất để giao việc cho AI.\n\nYêu cầu cơ bản của tôi là: [Điền yêu cầu ngắn gọn của bạn vào đây. VD: Viết bài PR ra mắt sản phẩm mới].\n\nQuy trình làm việc của bạn như sau:\n1. PHÂN TÍCH: Đọc yêu cầu của tôi và xác định mục tiêu cốt lõi.\n2. ĐẶT CÂU HỎI: Đặt ra tối đa 3 câu hỏi ngắn gọn để thu thập thêm Bối cảnh (Context), Đối tượng (Audience) và Ràng buộc (Constraints) nếu yêu cầu của tôi chưa đủ rõ ràng. (Dừng lại để tôi trả lời).\n3. TẠO PROMPT: Sau khi tôi cung cấp thêm thông tin, hãy viết một prompt hoàn chỉnh dựa trên công thức chuẩn (Vai trò - Bối cảnh - Nhiệm vụ - Đầu ra - Ràng buộc). Bỏ prompt này vào trong một khối mã (code block) để tôi dễ dàng sao chép.\n4. GIẢI THÍCH: Nêu ngắn gọn (2-3 câu) giải thích lý do vì sao cấu trúc prompt bạn vừa tạo lại mang lại hiệu quả cao nhất cho công việc này."
+            },
+            {
+                id: 'p1', cat: 'email', title: 'Viết Email Xin Lỗi Khách Hàng',
+                purpose: 'Soạn thảo email chuyên nghiệp khi có sự cố.',
+                short: "Viết email xin lỗi khách hàng [tên] vì giao hàng trễ [số ngày] ngày. Đề nghị giảm [%] đơn hàng sau. Giọng chuyên nghiệp, chân thành.",
+                full: "Bạn là nhân viên chăm sóc khách hàng của [tên công ty], chuyên ngành [ngành hàng].\nHãy viết email xin lỗi khách hàng [tên khách hàng] vì [lý do cụ thể].\nEmail cần:\n- Bắt đầu bằng lời xin lỗi chân thành\n- Giải thích ngắn gọn nguyên nhân (nếu có)\n- Đề xuất giải pháp bù đắp: [giải pháp cụ thể]\n- Cam kết cải thiện\n- Kết thúc lịch sự\nGiọng văn: chuyên nghiệp, chân thành, không quá 200 từ."
+            },
+            {
+                id: 'p2', cat: 'email', title: 'Email Yêu Cầu Báo Giá',
+                purpose: 'Gửi nhà cung cấp yêu cầu báo giá rõ ràng, đầy đủ.',
+                short: "Viết email yêu cầu báo giá [sản phẩm] số lượng [X] gửi cho nhà cung cấp [tên]. Cần nhận báo giá trước [ngày].",
+                full: "Bạn là nhân viên phòng mua hàng của [tên công ty], ngành [ngành hàng].\nHãy viết email gửi nhà cung cấp [tên nhà cung cấp] yêu cầu báo giá cho:\n- Sản phẩm/dịch vụ: [mô tả cụ thể]\n- Số lượng: [số lượng]\n- Thời hạn cần nhận báo giá: [ngày]\n- Điều kiện giao hàng: [điều kiện]\nEmail cần: rõ ràng, lịch sự, chuyên nghiệp, đủ thông tin để báo giá chính xác."
+            },
+            {
+                id: 'p3', cat: 'report', title: 'Báo Cáo Tuần Cho Quản Lý',
+                purpose: 'Tóm tắt công việc đã làm và kế hoạch tuần tới.',
+                short: "Viết báo cáo tuần [X] tóm tắt công việc: [liệt kê nhanh]. Kế hoạch tuần tới: [liệt kê].",
+                full: "Bạn là [chức vụ] tại [tên công ty/phòng ban].\nHãy viết báo cáo tuần [số tuần] (từ [ngày] đến [ngày]) với cấu trúc:\n1. Tóm tắt tổng quan tuần\n2. Công việc đã hoàn thành: [liệt kê]\n3. Kết quả đạt được và số liệu (nếu có)\n4. Vấn đề gặp phải và cách xử lý\n5. Kế hoạch tuần tới\n6. Hỗ trợ cần thiết từ cấp trên\nGiọng văn: ngắn gọn, súc tích, chuyên nghiệp."
+            },
+            {
+                id: 'p4', cat: 'report', title: 'Lên Chương Trình Họp (Agenda)',
+                purpose: 'Tạo agenda họp chi tiết với thời gian phân bổ.',
+                short: "Lên agenda họp [X] phút cho cuộc họp [loại]. Mục tiêu: [mục tiêu]. Vấn đề cần bàn: [liệt kê].",
+                full: "Bạn là thư ký/trưởng nhóm chuẩn bị cho cuộc họp [loại họp].\nThông tin:\n- Thời lượng: [X] phút\n- Số người tham dự: [số người]\n- Mục tiêu chính: [mục tiêu]\n- Các vấn đề cần giải quyết: [liệt kê]\nHãy lên chương trình họp chi tiết có phân bổ thời gian cho từng phần, người phụ trách và kết quả mong đợi."
+            },
+            {
+                id: 'p5', cat: 'plan', title: 'Phân Tích Rủi Ro Dự Án',
+                purpose: 'Xác định và tìm cách giảm thiểu rủi ro.',
+                short: "Phân tích rủi ro cho dự án [tên]. Xác định 5 rủi ro chính, mức độ và cách xử lý. Trình bày bảng.",
+                full: "Bạn là chuyên gia quản lý rủi ro dự án.\nDự án: [tên dự án]\nMô tả ngắn: [mô tả]\nThời hạn: [ngày]\nNgân sách: [số tiền]\nNhóm dự án: [số người, phòng ban]\nHãy:\n1. Xác định tối thiểu 5 rủi ro tiềm ẩn\n2. Đánh giá mức độ tác động (Cao/TB/Thấp)\n3. Đánh giá xác suất xảy ra\n4. Đề xuất biện pháp phòng ngừa và ứng phó\nTrình bày dưới dạng bảng, rõ ràng, có thể sử dụng ngay."
+            },
+            {
+                id: 'p6', cat: 'plan', title: 'Lập Kế Hoạch Tháng/Quý',
+                purpose: 'Xây dựng kế hoạch công việc chi tiết với KPI.',
+                short: "Lập kế hoạch tháng [X] cho [phòng ban/cá nhân]. Mục tiêu: [mục tiêu]. Nguồn lực: [nguồn lực].",
+                full: "Bạn là [chức vụ] tại [công ty/phòng ban].\nHãy xây dựng kế hoạch [tháng/quý] [X] năm [Y] với:\nMục tiêu tổng thể: [mục tiêu]\nNguồn lực: [nhân lực, ngân sách]\nCác hạng mục chính: [liệt kê]\nHãy phân bổ thời gian, xác định KPI đo lường cho từng hạng mục và dự kiến kết quả."
+            },
+            {
+                id: 'p7', cat: 'data', title: 'Phân Tích Số Liệu Kinh Doanh',
+                purpose: 'Nhận xét và đề xuất từ bộ số liệu thực tế.',
+                short: "Phân tích số liệu doanh thu sau, nhận xét xu hướng và đề xuất 3 hành động: [dán dữ liệu].",
+                full: "Bạn là chuyên gia phân tích kinh doanh.\nDưới đây là dữ liệu [loại dữ liệu] của [đơn vị] trong [kỳ]:\n[DÁN DỮ LIỆU VÀO ĐÂY]\nHãy:\n1. Nhận xét xu hướng chính\n2. Xác định điểm cao/thấp nhất, giải thích nguyên nhân\n3. So sánh với kỳ trước (nếu có)\n4. Đề xuất 3-5 hành động cụ thể\nTrình bày ngắn gọn, rõ ràng dùng trong báo cáo."
+            },
+            {
+                id: 'p8', cat: 'data', title: 'Brainstorm Ý Tưởng Chiến Dịch',
+                purpose: 'Tạo ý tưởng sáng tạo cho marketing/sự kiện.',
+                short: "Đề xuất 10 ý tưởng chiến dịch cho [mô tả] nhắm đến [đối tượng]. Ngân sách: [ngân sách].",
+                full: "Bạn là chuyên gia sáng tạo trong ngành [ngành].\nChúng tôi cần brainstorm ý tưởng cho: [mô tả chiến dịch]\nMục tiêu: [mục tiêu]\nĐối tượng: [đối tượng mục tiêu]\nNgân sách: [ngân sách]\nThời gian: [thời gian]\nHãy đề xuất 10 ý tưởng đa dạng. Mỗi ý tưởng gồm: tên gọi, mô tả ngắn, điểm nổi bật."
+            },
+            {
+                id: 'p9', cat: 'data', title: 'Nghiên Cứu Đối Thủ Cạnh Tranh',
+                purpose: 'Tổng hợp thông tin đối thủ để tìm cơ hội.',
+                short: "Phân tích 3 đối thủ chính trong ngành [ngành] theo: sản phẩm, giá, kênh, điểm mạnh/yếu.",
+                full: "Bạn là chuyên gia phân tích thị trường.\nHãy nghiên cứu đối thủ cạnh tranh ngành [ngành].\nSản phẩm của chúng tôi: [mô tả]\nThị trường mục tiêu: [thị trường]\nĐối thủ cần phân tích: [liệt kê hoặc để AI đề xuất]\nPhân tích theo khung: sản phẩm, giá cả, kênh phân phối, marketing, điểm mạnh/yếu."
+            },
+            {
+                id: 'p10', cat: 'office', title: 'Giải Thích Khái Niệm Mới',
+                purpose: 'Biến kiến thức phức tạp thành đơn giản.',
+                short: "Giải thích [khái niệm] cho người chưa có kiến thức kỹ thuật. Dùng ví dụ thực tế dễ hiểu.",
+                full: "Bạn là chuyên gia có khả năng giải thích phức tạp thành đơn giản.\nHãy giải thích khái niệm [tên khái niệm] cho tôi.\nTôi là: [mô tả background của bạn]\nHãy:\n1. Giải thích bằng ngôn ngữ đơn giản\n2. Ví dụ thực tế trong [lĩnh vực của tôi]\n3. So sánh với điều tôi đã biết\n4. Tại sao nó quan trọng?\n5. Cần biết thêm gì để áp dụng?"
+            },
+            {
+                id: 'p11', cat: 'office', title: 'Xây Dựng Nội Dung Thuyết Trình',
+                purpose: 'Tạo cấu trúc slide thuyết phục cho người nghe.',
+                short: "Xây dựng cấu trúc thuyết trình [X phút] về [chủ đề] cho [đối tượng]. Mục tiêu: [mục tiêu].",
+                full: "Bạn là chuyên gia thiết kế trình bày.\nHãy xây dựng cấu trúc thuyết trình về [chủ đề]:\nĐối tượng: [ai nghe]\nThời lượng: [X phút]\nMục tiêu: [mục tiêu]\nBối cảnh: [bối cảnh]\nHãy cung cấp: cấu trúc slide, thông điệp chính từng slide, dữ liệu/ví dụ cần có và lời mở đầu gây chú ý."
+            },
+            {
+                id: 'p12', cat: 'business', title: 'Xử Lý Phản Hồi Tiêu Cực',
+                purpose: 'Trả lời khiếu nại, đánh giá xấu chuyên nghiệp.',
+                short: "Viết phản hồi chuyên nghiệp cho khiếu nại: '[nội dung]'. Xin lỗi và đề xuất giải pháp.",
+                full: "Bạn là chuyên gia chăm sóc khách hàng.\nKhách hàng [tên] phản hồi: '[nội dung phàn nàn]'\nBối cảnh thực tế: [thông tin từ phía công ty]\nHãy soạn phản hồi:\n1. Thừa nhận trải nghiệm khách hàng\n2. Xin lỗi chân thành (không đổ lỗi)\n3. Giải thích (không biện hộ)\n4. Đề xuất giải pháp cụ thể\n5. Mời tiếp tục trải nghiệm\nGiọng văn: chuyên nghiệp, đồng cảm."
+            },
+            {
+                id: 'p13', cat: 'business', title: 'Xây Dựng Kịch Bản Bán Hàng',
+                purpose: 'Kịch bản gọi điện/gặp mặt có xử lý từ chối.',
+                short: "Viết kịch bản bán hàng cho [sản phẩm] với khách hàng [loại]. Bao gồm xử lý phản đối.",
+                full: "Bạn là chuyên gia bán hàng B2B ngành [ngành].\nSản phẩm: [mô tả]\nKhách hàng mục tiêu: [mô tả]\nMục tiêu cuộc gặp: [mục tiêu]\nHãy viết kịch bản hoàn chỉnh:\n1. Mở đầu tạo rapport\n2. Câu hỏi khám phá nhu cầu\n3. Trình bày giải pháp\n4. Xử lý phản đối phổ biến\n5. Chốt sale"
+            },
+            {
+                id: 'p14', cat: 'office', title: 'Viết Mô Tả Công Việc (JD)',
+                purpose: 'Thu hút đúng ứng viên, thể hiện văn hóa.',
+                short: "Viết JD cho vị trí [tên] tại công ty [ngành]. Cấp độ [level]. Yêu cầu chính: [liệt kê].",
+                full: "Bạn là chuyên gia nhân sự.\nCông ty: [tên] | Ngành: [ngành] | Quy mô: [số lượng]\nVị trí: [tên vị trí] | Cấp độ: [level]\nPhòng ban: [phòng ban]\nHãy viết JD hoàn chỉnh gồm:\n- Tổng quan vị trí (hấp dẫn)\n- Trách nhiệm chính (5-8 mục)\n- Yêu cầu bắt buộc & ưu tiên\n- Quyền lợi & phúc lợi\n- Môi trường làm việc"
+            },
+            {
+                id: 'p15', cat: 'office', title: 'Tóm Tắt Tài Liệu Dài',
+                purpose: 'Đọc nhanh văn bản, lấy ý chính và action.',
+                short: "Tóm tắt tài liệu sau thành 5 điểm chính, nêu rõ hành động cần thực hiện: [dán nội dung].",
+                full: "Bạn là chuyên gia tóm tắt thông tin.\nDưới đây là tài liệu:\n[DÁN NỘI DUNG VÀO ĐÂY]\nHãy tóm tắt theo cấu trúc:\n1. Thông tin chính (3-5 điểm then chốt)\n2. Quyết định/kết luận quan trọng\n3. Hành động cần thực hiện (nếu có)\n4. Hạn chót & trách nhiệm\nĐộ dài: không quá 200 từ."
+            }
+        ];
+
+        const advancedPrompts = [
+            { title: "Phân Tích Nguyên Nhân Gốc Rễ", desc: "Áp dụng 5 Whys tìm nguyên nhân cốt lõi.", prompt: "Bạn là chuyên gia phân tích. Vấn đề: [mô tả]. Bối cảnh: [thông tin]. Hãy dùng 5 Whys tìm nguyên nhân gốc rễ và đề xuất 3 giải pháp bền vững." },
+            { title: "Hỗ Trợ Ra Quyết Định", desc: "Phân tích các lựa chọn theo tiêu chí.", prompt: "Bạn là cố vấn chiến lược. Tình huống: [mô tả]. Lựa chọn: A[..], B[..], C[..]. Tiêu chí: [liệt kê]. Phân tích từng lựa chọn và đề xuất phương án tốt nhất kèm rủi ro." },
+            { title: "Phản Biện & Đánh Giá", desc: "Tìm điểm yếu trong kế hoạch trước khi chạy.", prompt: "Bạn là nhà phê bình khắt khe. Đây là kế hoạch của tôi: [dán nội dung]. Chỉ ra 5 rủi ro, đặt 3 câu hỏi tôi phải trả lời và đề xuất cách cải thiện. Không cần khen." },
+            { title: "Tạo Nhiều Phương Án", desc: "Nghĩ ra giải pháp cho một vấn đề khó.", prompt: "Tình huống: [vấn đề]. Ràng buộc: [ngân sách/thời gian]. Hãy đề xuất 5 phương án khác nhau giải quyết vấn đề này. Nêu ưu/nhược và nguồn lực của từng cái." },
+            { title: "Tối Ưu Quy Trình", desc: "Loại bỏ thao tác thừa, tăng hiệu suất.", prompt: "Quy trình hiện tại: [các bước]. Vấn đề: [điểm nghẽn]. Mục tiêu: [giảm X% thời gian]. Phân tích, xác định bước thừa và đề xuất quy trình mới tối ưu hơn." },
+            { title: "Cứu Hộ Dự Án", desc: "Đánh giá và xử lý rủi ro dự án đang chạy.", prompt: "Dự án: [tên]. Tình trạng: [vấn đề đang gặp]. Deadline/Ngân sách: [thông tin]. Đánh giá tình trạng, xác định rủi ro cần xử lý ngay tuần này và kế hoạch 2 tuần tới." }
+        ];
+
+        // --- RENDER LOGIC ---
+        const catTabsContainer = document.getElementById('categoryTabs');
+        const promptsContainer = document.getElementById('promptsContainer');
+        const advancedContainer = document.getElementById('advancedPromptsContainer');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        let currentCategory = 'all';
+
+        // Render Tabs
+        function renderTabs() {
+            catTabsContainer.innerHTML = categories.map(cat => `
+                <button onclick="setCategory('${cat.id}')" 
+                    class="flex items-center gap-2 px-4 py-3 text-left w-full border-b lg:border-b-0 lg:border-l-2 lg:rounded-r-lg transition whitespace-nowrap 
+                    ${currentCategory === cat.id ? 'bg-blue-50 border-accent text-accent font-medium' : 'border-transparent text-slate-600 hover:bg-slate-50'}">
+                    <i class="fa-solid ${cat.icon} w-5 text-center"></i> ${cat.name}
+                </button>
+            `).join('');
+        }
+
+        // Render Prompts
+        function renderPrompts(searchTerm = '') {
+            let filtered = promptsData;
+            
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.cat === currentCategory);
+            }
+            
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(p => 
+                    p.title.toLowerCase().includes(term) || 
+                    p.purpose.toLowerCase().includes(term)
+                );
+            }
+
+            if (filtered.length === 0) {
+                promptsContainer.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            promptsContainer.style.display = 'grid';
+            noResults.style.display = 'none';
+
+            promptsContainer.innerHTML = filtered.map(p => `
+                <div class="prompt-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-full">
+                    <div class="p-5 flex-1">
+                        <div class="text-xs font-semibold text-accent bg-blue-50 inline-block px-2 py-1 rounded mb-3 uppercase tracking-wider">
+                            ${categories.find(c=>c.id === p.cat)?.name || 'Khác'}
+                        </div>
+                        <h3 class="text-lg font-bold text-primary mb-2">${p.title}</h3>
+                        <p class="text-sm text-slate-500 mb-4">${p.purpose}</p>
+                        
+                        <!-- Mini Tabs for Short/Full -->
+                        <div class="border-b border-slate-200 mb-3 flex gap-4">
+                            <button onclick="switchTab('${p.id}', 'short')" id="btn-${p.id}-short" class="text-sm pb-2 font-medium border-b-2 border-accent text-accent">Bản Ngắn</button>
+                            <button onclick="switchTab('${p.id}', 'full')" id="btn-${p.id}-full" class="text-sm pb-2 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700">Bản Chi Tiết</button>
+                        </div>
+                        
+                        <!-- Content Box -->
+                        <div class="relative bg-slate-50 rounded-lg border border-slate-200 p-3 h-32 overflow-y-auto code-block text-sm text-slate-700 whitespace-pre-wrap" id="content-${p.id}">${p.short}</div>
+                    </div>
+                    
+                    <div class="bg-slate-50 border-t border-slate-200 p-3 flex justify-end">
+                        <button onclick="copyPrompt('${p.id}')" id="copy-${p.id}" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-accent transition">
+                            <i class="fa-regular fa-copy"></i> Sao chép
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Advanced Prompts
+        function renderAdvanced() {
+            advancedContainer.innerHTML = advancedPrompts.map((p, idx) => `
+                <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 hover:border-indigo-300 transition group relative">
+                    <h3 class="text-lg font-bold text-primary mb-2">${p.title}</h3>
+                    <p class="text-sm text-slate-600 mb-4">${p.desc}</p>
+                    <div class="relative">
+                        <div class="bg-white p-3 rounded border border-slate-200 text-xs text-slate-500 italic line-clamp-3">${p.prompt}</div>
+                        <button onclick="copyText(this, '${p.prompt.replace(/'/g, "\\'")}')" class="absolute top-2 right-2 bg-slate-100 p-1.5 rounded hover:bg-indigo-100 hover:text-indigo-600 text-slate-400 transition">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- INTERACTIONS ---
+        
+        window.setCategory = function(catId) {
+            currentCategory = catId;
+            searchInput.value = ''; // clear search when changing category
+            renderTabs();
+            renderPrompts();
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            currentCategory = 'all'; // reset to all when searching
+            renderTabs();
+            renderPrompts(e.target.value);
+        });
+
+        // Current view state for each prompt (short/full)
+        const promptStates = {};
+
+        window.switchTab = function(promptId, type) {
+            promptStates[promptId] = type;
+            const prompt = promptsData.find(p => p.id === promptId);
+            
+            // Update UI
+            document.getElementById(`content-${promptId}`).innerText = prompt[type];
+            
+            const btnShort = document.getElementById(`btn-${promptId}-short`);
+            const btnFull = document.getElementById(`btn-${promptId}-full`);
+            
+            if (type === 'short') {
+                btnShort.classList.replace('border-transparent', 'border-accent');
+                btnShort.classList.replace('text-slate-500', 'text-accent');
+                btnFull.classList.replace('border-accent', 'border-transparent');
+                btnFull.classList.replace('text-accent', 'text-slate-500');
+            } else {
+                btnFull.classList.replace('border-transparent', 'border-accent');
+                btnFull.classList.replace('text-slate-500', 'text-accent');
+                btnShort.classList.replace('border-accent', 'border-transparent');
+                btnShort.classList.replace('text-accent', 'text-slate-500');
+            }
+        }
+
+        window.copyPrompt = function(promptId) {
+            const type = promptStates[promptId] || 'short';
+            const prompt = promptsData.find(p => p.id === promptId);
+            const textToCopy = prompt[type];
+            
+            const btn = document.getElementById(`copy-${promptId}`);
+            copyToClipboard(textToCopy, btn);
+        }
+
+        window.copyText = function(btnElement, text) {
+            copyToClipboard(text, btnElement);
+        }
+
+        function copyToClipboard(text, btnElement) {
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                document.execCommand('copy');
+                // UI Feedback
+                const originalHtml = btnElement.innerHTML;
+                btnElement.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i> Đã chép';
+                btnElement.classList.add('border-emerald-200', 'bg-emerald-50');
+                
+                setTimeout(() => {
+                    btnElement.innerHTML = originalHtml;
+                    btnElement.classList.remove('border-emerald-200', 'bg-emerald-50');
+                }, 2000);
+            } catch (err) {
+                alert("Không thể copy. Vui lòng copy thủ công.");
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        // ===== PROMPT BUILDER =====
+        (function() {
+            var pbAdvancedOpen = false;
+            var pbCurrentTab  = 'full';
+            var pbPrompts     = { full: '', short: '', detailed: '' };
+
+            // ── Role detection ──
+            function pbDetectRole(text) {
+                var t = text.toLowerCase();
+                if (/email|thư |tin nhắn|xin lỗi|thông báo|cảm ơn/.test(t))
+                    return 'chuyên viên truyền thông doanh nghiệp, có kinh nghiệm viết email và văn bản công sở';
+                if (/báo cáo|report|tổng kết|tóm tắt kết quả/.test(t))
+                    return 'chuyên viên phân tích và lập báo cáo quản lý';
+                if (/kế hoạch|chiến lược|lộ trình|roadmap/.test(t))
+                    return 'chuyên gia lập kế hoạch chiến lược và quản lý dự án';
+                if (/phân tích|đánh giá|analyze|dữ liệu|số liệu/.test(t))
+                    return 'chuyên gia phân tích dữ liệu và kinh doanh';
+                if (/thuyết trình|presentation|slide|pitching/.test(t))
+                    return 'chuyên gia thiết kế và trình bày nội dung';
+                if (/bán hàng|sales|chào hàng|giới thiệu sản phẩm/.test(t))
+                    return 'chuyên gia kinh doanh và tư vấn bán hàng';
+                if (/khách hàng|cskh|chăm sóc|phản hồi|khiếu nại/.test(t))
+                    return 'chuyên viên chăm sóc khách hàng và xây dựng quan hệ';
+                if (/nhân sự|hr |tuyển dụng|onboard|đào tạo/.test(t))
+                    return 'chuyên gia nhân sự (HR) có kinh nghiệm';
+                if (/marketing|chiến dịch|content|quảng cáo|thương hiệu/.test(t))
+                    return 'chuyên gia marketing và truyền thông thương hiệu';
+                if (/tóm tắt|tổng hợp|rút gọn|summarize/.test(t))
+                    return 'chuyên gia biên tập và tổng hợp thông tin';
+                if (/tối ưu|quy trình|cải thiện|hiệu suất/.test(t))
+                    return 'chuyên gia cải tiến quy trình và tối ưu hóa vận hành';
+                if (/viết |soạn |draft/.test(t))
+                    return 'chuyên gia viết và biên tập nội dung';
+                return 'chuyên gia có kinh nghiệm thực tiễn trong lĩnh vực liên quan';
+            }
+
+            // ── Collect form values ──
+            function pbGetInputs() {
+                return {
+                    need:        (document.getElementById('pb-need').value        || '').trim(),
+                    goal:        (document.getElementById('pb-goal').value        || '').trim(),
+                    context:     (document.getElementById('pb-context').value     || '').trim(),
+                    audience:    (document.getElementById('pb-audience').value    || '').trim(),
+                    outputFormat:(document.getElementById('pb-outputfmt').value   || '').trim(),
+                    constraints: (document.getElementById('pb-constraints').value || '').trim()
+                };
+            }
+
+            // ── Full prompt (R-C-T-O-C) ──
+            function pbBuildFull(inp) {
+                var role = pbDetectRole(inp.need);
+                var p = 'Bạn là ' + role + '.\n';
+                if (inp.context)     p += '\n📌 Bối cảnh:\n' + inp.context + '\n';
+                p += '\n🎯 Nhiệm vụ:\n' + inp.need;
+                if (inp.goal)        p += '\n→ Mục tiêu: ' + inp.goal;
+                if (inp.audience)    p += '\n→ Đối tượng: ' + inp.audience;
+                p += '\n\n📄 Đầu ra mong muốn:\n';
+                p += inp.outputFormat || 'Trình bày rõ ràng, dễ đọc, có thể sử dụng ngay.';
+                if (inp.constraints) p += '\n\n⚠️ Ràng buộc:\n' + inp.constraints;
+                return p;
+            }
+
+            // ── Short prompt ──
+            function pbBuildShort(inp) {
+                var role = pbDetectRole(inp.need);
+                var p = 'Với vai trò là ' + role + ': ' + inp.need;
+                if (inp.goal)        p += ' Mục tiêu: ' + inp.goal + '.';
+                if (inp.audience)    p += ' Đối tượng: ' + inp.audience + '.';
+                if (inp.outputFormat)p += ' Định dạng: ' + inp.outputFormat + '.';
+                if (inp.constraints) p += ' Lưu ý: ' + inp.constraints + '.';
+                return p;
+            }
+
+            // ── Detailed prompt ──
+            function pbBuildDetailed(inp) {
+                var role = pbDetectRole(inp.need);
+                var sep  = '─'.repeat(44);
+                var n    = 1;
+                var p = 'Bạn là ' + role + ' với chuyên môn sâu và kinh nghiệm thực tiễn phong phú.\n';
+                if (inp.context) {
+                    p += '\n' + sep + '\nPHẦN ' + (n++) + ' — BỐI CẢNH\n' + sep + '\n' + inp.context + '\n';
+                }
+                p += '\n' + sep + '\nPHẦN ' + (n++) + ' — YÊU CẦU CỤ THỂ\n' + sep + '\n' + inp.need + '\n';
+                if (inp.goal)     p += '\n🎯 Mục tiêu cần đạt:\n' + inp.goal + '\n';
+                if (inp.audience) p += '\n👤 Đối tượng nhận kết quả:\n' + inp.audience + '\n';
+                p += '\n' + sep + '\nPHẦN ' + (n++) + ' — ĐỊNH DẠNG ĐẦU RA\n' + sep + '\n';
+                if (inp.outputFormat) {
+                    p += inp.outputFormat + '\n';
+                } else {
+                    p += '• Trình bày theo cấu trúc rõ ràng với đầu mục hoặc đánh số.\n';
+                    p += '• Ngôn ngữ chuyên nghiệp, phù hợp môi trường doanh nghiệp.\n';
+                    p += '• Kết quả sẵn sàng sử dụng ngay, không cần chỉnh sửa nhiều.\n';
+                }
+                if (inp.constraints) {
+                    p += '\n' + sep + '\nPHẦN ' + (n++) + ' — RÀNG BUỘC & LƯU Ý\n' + sep + '\n' + inp.constraints + '\n';
+                }
+                p += '\n' + sep + '\nHãy thực hiện yêu cầu một cách chuyên nghiệp, thực tế. Ưu tiên tính ứng dụng hơn sự hoa mỹ.';
+                return p;
+            }
+
+            // ── Missing-field suggestions ──
+            function pbShowSuggestions(inp) {
+                var container = document.getElementById('pb-suggestions');
+                var list      = document.getElementById('pb-suggestions-list');
+                if (inp.need.length < 10) { container.classList.add('hidden'); return; }
+                var tips = [];
+                if (!inp.goal)        tips.push({ id: 'pb-goal',        label: '+ Mục tiêu',   tip: 'Mục tiêu cụ thể là gì?' });
+                if (!inp.context)     tips.push({ id: 'pb-context',     label: '+ Bối cảnh',   tip: 'Ngữ cảnh công việc / ngành?' });
+                if (!inp.audience)    tips.push({ id: 'pb-audience',    label: '+ Đối tượng',  tip: 'Ai nhận kết quả?' });
+                if (!inp.outputFormat)tips.push({ id: 'pb-outputfmt',   label: '+ Định dạng',  tip: 'Định dạng đầu ra mong muốn?' });
+                if (tips.length > 0) {
+                    list.innerHTML = tips.map(function(t) {
+                        return '<button onclick="pbFocusField(\'' + t.id + '\')" title="' + t.tip + '" ' +
+                               'class="inline-flex items-center px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs rounded-full transition font-medium">' +
+                               t.label + '</button>';
+                    }).join('');
+                    container.classList.remove('hidden');
+                } else {
+                    container.classList.add('hidden');
+                }
+            }
+
+            // ── Quality indicator grid ──
+            function pbRenderQuality(inp) {
+                var items = [
+                    { label: 'Vai trò',   icon: 'fa-user-tie',   active: !!inp.need },
+                    { label: 'Bối cảnh',  icon: 'fa-building',   active: !!inp.context },
+                    { label: 'Nhiệm vụ',  icon: 'fa-list-check', active: !!inp.need },
+                    { label: 'Đầu ra',    icon: 'fa-file-lines', active: !!inp.outputFormat },
+                    { label: 'Ràng buộc', icon: 'fa-ban',        active: !!inp.constraints }
+                ];
+                var grid = document.getElementById('pb-quality-grid');
+                grid.innerHTML = items.map(function(it) {
+                    var active = it.active;
+                    return '<div class="flex flex-col items-center gap-1 p-2 rounded-lg border ' +
+                           (active ? 'border-blue-200 bg-blue-50' : 'border-slate-200 bg-slate-50 opacity-40') + '">' +
+                           '<div class="w-8 h-8 rounded-full flex items-center justify-center ' +
+                           (active ? 'bg-blue-100 text-accent' : 'bg-slate-100 text-slate-400') + '">' +
+                           '<i class="fa-solid ' + it.icon + ' text-xs"></i></div>' +
+                           '<span class="text-xs font-medium text-center leading-tight ' +
+                           (active ? 'text-slate-700' : 'text-slate-400') + '">' + it.label + '</span>' +
+                           '<i class="fa-solid text-xs ' + (active ? 'fa-check text-emerald-500' : 'fa-minus text-slate-300') + '"></i>' +
+                           '</div>';
+                }).join('');
+            }
+
+            // ── Switch output tab ──
+            window.pbSwitchTab = function(tab) {
+                pbCurrentTab = tab;
+                document.getElementById('pb-output-text').value = pbPrompts[tab];
+                document.getElementById('pb-char-count').textContent = pbPrompts[tab].length + ' ký tự';
+                ['full', 'short', 'detailed'].forEach(function(t) {
+                    var btn = document.getElementById('pb-tab-' + t);
+                    if (t === tab) {
+                        btn.classList.add('border-accent', 'text-accent');
+                        btn.classList.remove('border-transparent', 'text-slate-500');
+                    } else {
+                        btn.classList.remove('border-accent', 'text-accent');
+                        btn.classList.add('border-transparent', 'text-slate-500');
+                    }
+                });
+            };
+
+            // ── Toggle advanced fields ──
+            window.pbToggleAdvanced = function() {
+                pbAdvancedOpen = !pbAdvancedOpen;
+                var panel   = document.getElementById('pb-advanced-fields');
+                var label   = document.getElementById('pb-toggle-label');
+                var chevron = document.getElementById('pb-chevron');
+                if (pbAdvancedOpen) {
+                    panel.classList.remove('hidden');
+                    label.innerHTML = 'Ẩn thông tin chi tiết';
+                    chevron.style.transform = 'rotate(180deg)';
+                } else {
+                    panel.classList.add('hidden');
+                    label.innerHTML = 'Thêm thông tin chi tiết <span class="text-slate-400 font-normal">(Tùy chọn)</span>';
+                    chevron.style.transform = 'rotate(0deg)';
+                }
+            };
+
+            // ── Generate ──
+            window.pbGenerate = function() {
+                var inp = pbGetInputs();
+                if (!inp.need || inp.need.length < 5) {
+                    var ta = document.getElementById('pb-need');
+                    ta.classList.add('border-rose-400', 'ring-2', 'ring-rose-200');
+                    ta.focus();
+                    setTimeout(function() { ta.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200'); }, 2000);
+                    return;
+                }
+                pbPrompts = {
+                    full:     pbBuildFull(inp),
+                    short:    pbBuildShort(inp),
+                    detailed: pbBuildDetailed(inp)
+                };
+                document.getElementById('pb-empty-state').classList.add('hidden');
+                var result = document.getElementById('pb-result-state');
+                result.classList.remove('hidden');
+                pbCurrentTab = 'full';
+                pbSwitchTab('full');
+                pbRenderQuality(inp);
+                document.getElementById('pb-suggestions').classList.add('hidden');
+                result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+
+            // ── Copy ──
+            window.pbCopy = function() {
+                var text = document.getElementById('pb-output-text').value;
+                var btn  = document.getElementById('pb-copy-btn');
+                function doFeedback() {
+                    var orig = btn.innerHTML;
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Đã sao chép!';
+                    btn.classList.add('bg-emerald-500');
+                    btn.classList.remove('bg-accent');
+                    setTimeout(function() {
+                        btn.innerHTML = orig;
+                        btn.classList.remove('bg-emerald-500');
+                        btn.classList.add('bg-accent');
+                    }, 2000);
+                }
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).then(doFeedback).catch(function() {
+                        var tmp = document.createElement('textarea');
+                        tmp.value = text; document.body.appendChild(tmp); tmp.select();
+                        document.execCommand('copy'); document.body.removeChild(tmp); doFeedback();
+                    });
+                } else {
+                    var tmp = document.createElement('textarea');
+                    tmp.value = text; document.body.appendChild(tmp); tmp.select();
+                    document.execCommand('copy'); document.body.removeChild(tmp); doFeedback();
+                }
+            };
+
+            // ── Reset ──
+            window.pbReset = function() {
+                ['pb-need','pb-goal','pb-context','pb-audience','pb-outputfmt','pb-constraints'].forEach(function(id) {
+                    document.getElementById(id).value = '';
+                });
+                document.getElementById('pb-empty-state').classList.remove('hidden');
+                document.getElementById('pb-result-state').classList.add('hidden');
+                document.getElementById('pb-suggestions').classList.add('hidden');
+                if (pbAdvancedOpen) pbToggleAdvanced();
+                pbPrompts = { full: '', short: '', detailed: '' };
+                pbCurrentTab = 'full';
+                document.getElementById('pb-need').focus();
+            };
+
+            // ── Focus a specific field (open panel first) ──
+            window.pbFocusField = function(fieldId) {
+                if (!pbAdvancedOpen) pbToggleAdvanced();
+                var el = document.getElementById(fieldId);
+                if (el) setTimeout(function() { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); }, 150);
+            };
+
+            // ── Load sample data ──
+            window.pbLoadExample = function() {
+                document.getElementById('pb-need').value = 'Tôi muốn viết email xin lỗi khách hàng vì giao hàng trễ 3 ngày, giọng lịch sự, chân thành và ngắn gọn.';
+                if (!pbAdvancedOpen) pbToggleAdvanced();
+                setTimeout(function() {
+                    document.getElementById('pb-goal').value       = 'Khách hàng cảm thấy được lắng nghe và chấp nhận lời xin lỗi';
+                    document.getElementById('pb-context').value    = 'Công ty thương mại điện tử, khách hàng VIP, đơn hàng bị trễ do lỗi logistics';
+                    document.getElementById('pb-audience').value   = 'Giám đốc mua hàng doanh nghiệp, kỳ vọng cao, thích sự thẳng thắn';
+                    document.getElementById('pb-outputfmt').value  = 'Email khoảng 120–150 từ, có tiêu đề rõ ràng, kết thúc bằng đề nghị cụ thể';
+                    document.getElementById('pb-constraints').value= 'Không đổ lỗi cho đối tác vận chuyển, không hứa giảm giá nếu chưa được phê duyệt';
+                }, 100);
+            };
+
+            // ── Live suggestions on typing ──
+            var needEl = document.getElementById('pb-need');
+            if (needEl) {
+                needEl.addEventListener('input', function() { pbShowSuggestions(pbGetInputs()); });
+            }
+        })();
+
+        // --- INIT ---
+        renderTabs();
+        renderPrompts();
+        renderAdvanced();
+
+    </script>
+</body>
+</html>
